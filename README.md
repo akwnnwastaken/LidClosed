@@ -138,6 +138,9 @@ The suite covers the `pmset` output parser, the activate/deactivate/recovery sta
 2. The switch shows the active state and the menu bar icon becomes a cup
 3. Use the same switch to turn it off
 
+**Open at Login** — tick the checkbox at the bottom of the panel to start LidClosed when you
+log in. If macOS asks, allow it under System Settings → General → Login Items.
+
 ### Menu Bar States
 
 | Icon | Status line |

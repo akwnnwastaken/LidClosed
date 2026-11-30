@@ -1,8 +1,8 @@
 # HANDOFF
 
 Snapshot of where the work stands, so a fresh session can pick up without re-deriving
-context. **`v1.2.1` adds active timer editing, clock timers, and panel status icons.**
-The previous release, `v1.2.0`, is `1806be8`.
+context. **`v1.3.0` adds an Open at Login checkbox.** The previous release, `v1.2.1`, is
+`5b215c9`.
 
 If the log has moved past that, only the round-by-round narrative below is behind — the design
 invariants in [AGENTS.md](AGENTS.md) and the open items in [TODO.md](TODO.md) are maintained
@@ -37,6 +37,8 @@ Narrative of every change: [WALKTHROUGH.md](WALKTHROUGH.md) — the most recent 
 Everything still open, all of it by choice: [TODO.md](TODO.md).
 
 ```
+5b215c9  Release LidClosed 1.2.1 (#2)
+b54a262  Add live timer changes and clock deadlines for LidClosed 1.2.1
 1806be8  Release LidClosed 1.2.0 and automate future releases (#1)
 137a8df  Publish GitHub releases when the bundle version changes
 682b765  Add session limits and menu bar panel for LidClosed 1.2.0
@@ -65,6 +67,12 @@ mismeasured idle test, and `8d6d78e` restores it after the lock-screen test sett
 question. **`453eca3`'s conclusion is the correct one.** WALKTHROUGH.md §8 has the full account.
 
 ## What changed most recently
+
+**Open at Login (v1.3.0).** A checkbox in the panel footer registers the app bundle with
+`SMAppService.mainApp`. It is a plain login item, not the `SMAppService` privileged helper
+ruled out in TODO.md §2.1. If macOS reports `requiresApproval`, the toggle opens System
+Settings → Login Items. Not covered by tests: it calls the real service, and registering a
+login item from `swift test` would change the developer's machine.
 
 **Panel status icon.** The header shows a moon while idle, a laptop for Lid Closed
 Mode, and a cup for Keep Awake. Both symbols appear together when both modes are
