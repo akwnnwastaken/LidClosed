@@ -85,7 +85,7 @@ marker is the only thing that lets the next launch recover.
 
 ```bash
 swift build -c debug          # or -c release
-swift test                    # 74 tests, no privileged calls, no real state file touched
+swift test                    # 75 tests, no privileged calls, no real state file touched
 ./scripts/install.sh          # build + bundle + sign + install app, helper and daemon
 ./scripts/uninstall.sh        # removes all of it, restoring sleep first
 ./scripts/state.sh            # read-only: what the app is actually doing right now
@@ -231,6 +231,10 @@ Each of these was a real bug once. See [WALKTHROUGH.md](WALKTHROUGH.md) for the 
   ```bash
   /usr/bin/log show --last 1h --style compact --predicate 'process == "logger"' | grep -i cleanup
   ```
+- **Unprivileged `pmset` exits 0 when it refuses.** Measured: `pmset disablesleep 0` as a
+  normal user prints `must be run as root` and returns status 0, changing nothing. Never treat
+  its exit status as proof; re-read `pmset -g`. `attemptSilentRestore()` deleted `state.json`
+  at logout because of this until 1.3.1.
 - **There is no `timeout(1)` on macOS.** Use a background process plus `kill`, or install
   coreutils for `gtimeout`.
 - **A second instance is now refused by `InstanceLock`**, and logs
