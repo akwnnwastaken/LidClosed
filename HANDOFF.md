@@ -250,10 +250,10 @@ separately. The guard logs through `logger`:
 /usr/bin/log show --last 1h --style compact --predicate 'process == "logger"' | grep -i "session guard"
 ```
 
-**Verify the logout restore on hardware** after installing 1.3.1: switch Lid Closed Mode on,
-log out, wait two minutes at the login window, log back in, and look for
-`session guard: nobody is logged in` in the log above. `./scripts/state.sh` should then show
-sleep enabled and no boot marker; LidClosed clears its stale `state.json` silently on launch.
+**Logout restore verified on hardware (2026-11-30).** Lid Closed Mode on, then logout:
+`20:24:38 sleep override enabled` → `20:25:20 session guard: nobody is logged in. Restored
+system sleep.` After logging back in, `./scripts/state.sh` showed sleep enabled, no state file
+and no boot marker.
 
 ---
 
