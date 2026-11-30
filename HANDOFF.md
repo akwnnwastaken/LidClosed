@@ -37,6 +37,8 @@ Narrative of every change: [WALKTHROUGH.md](WALKTHROUGH.md) — the most recent 
 Everything still open, all of it by choice: [TODO.md](TODO.md).
 
 ```
+0a4c5e2  Add Open at Login and release LidClosed 1.3.0 (#4)
+9540ac8  Prepare protected macOS signing and release drafts (#3)
 5b215c9  Release LidClosed 1.2.1 (#2)
 b54a262  Add live timer changes and clock deadlines for LidClosed 1.2.1
 1806be8  Release LidClosed 1.2.0 and automate future releases (#1)
@@ -69,7 +71,7 @@ question. **`453eca3`'s conclusion is the correct one.** WALKTHROUGH.md §8 has 
 ## What changed most recently
 
 **Open at Login (v1.3.0).** A checkbox in the panel footer registers the app bundle with
-`SMAppService.mainApp`. It is a plain login item, not the `SMAppService` privileged helper
+`SMAppService.mainApp`; Quit moved to a power button in the panel header. It is a plain login item, not the `SMAppService` privileged helper
 ruled out in TODO.md §2.1. If macOS reports `requiresApproval`, the toggle opens System
 Settings → Login Items. Not covered by tests: it calls the real service, and registering a
 login item from `swift test` would change the developer's machine.
