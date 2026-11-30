@@ -203,6 +203,8 @@ Each of these was a real bug once. See [WALKTHROUGH.md](WALKTHROUGH.md) for the 
     arguments before writing a marker, and checks for an external override before enabling.
     The direct fallback stays available for the original mode; custom limits require a
     compatible helper and loaded session daemon. Keep Awake enforces its own limits in the app.
+    It also restores sleep after logout, but only when `/dev/console` belongs to `root` **and**
+    no LidClosed process is alive — a crash during a session must keep the override.
 
 ---
 

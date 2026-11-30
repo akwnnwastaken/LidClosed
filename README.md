@@ -80,7 +80,7 @@ Keep Awake checks every five seconds while active and on wake. Lid Closed Mode r
 > [!NOTE]
 > This applies to **Lid Closed Mode only**. Restoring sleep needs root, and at logout there is nobody to type a password, so the app itself cannot clean up on the way out — the boot daemon above is what does it instead, on the way back in.
 >
-> One gap is left: **logging out while the Mac stays on.** Logout itself does not restore sleep; it can stay disabled until a session limit is reached, someone logs in and launches LidClosed, or someone runs `sudo pmset disablesleep 0`. **Keep Awake has no such problem** and releases itself whatever happens to the app.
+> **Logging out while the Mac stays on** is handled by the session guard: within a minute of reaching the login window, with nobody logged in and LidClosed not running, it restores sleep. **Keep Awake has no such problem** and releases itself whatever happens to the app.
 
 ## Installation
 

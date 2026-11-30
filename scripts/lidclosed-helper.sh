@@ -248,6 +248,15 @@ battery-guard)
         /bin/rm -f "$MARKER"
         exit 0
     fi
+    # Logout (TODO.md §1.1): the app could not restore without root, and nobody is left to
+    # authenticate. The console belongs to root only at the login window (measured
+    # 2026-11-30). pgrep spares fast user switching, where the app still runs.
+    if [ "$(/usr/bin/stat -f%Su /dev/console)" = root ] &&
+        ! /usr/bin/pgrep -x LidClosed > /dev/null 2>&1; then
+        restore_sleep
+        log "session guard: nobody is logged in. Restored system sleep."
+        exit 0
+    fi
     now=$(/bin/date +%s)
     state=
     if [ "$thermal" -gt 0 ]; then state=$(thermal_state) || state=; fi

@@ -73,9 +73,9 @@ question. **`453eca3`'s conclusion is the correct one.** WALKTHROUGH.md §8 has 
 **Silent restore fix (v1.3.1).** Found during the TODO.md §1.1 logout test on 2026-11-30:
 unprivileged `pmset disablesleep 0` exits 0 while refusing, so `attemptSilentRestore()`
 deleted `state.json` and left sleep disabled with no owner. It now re-reads `pmset -g` and
-keeps the marker unless sleep is really back. The same test showed a `sudo launchctl submit`
-probe dies at logout, so the `/dev/console` = `root` measurement for option C is still open
-and needs a real LaunchDaemon. The session guard (one-minute timer, battery limit after
+keeps the marker unless sleep is really back. A root LaunchDaemon probe then measured
+`/dev/console` as `root` at the login window, and TODO.md §1.1 is closed with option C: the
+session guard restores sleep when nobody is logged in and no LidClosed process is alive. The session guard (one-minute timer, battery limit after
 unplugging) was verified on hardware by the developer the same day.
 
 **Open at Login (v1.3.0).** A checkbox in the panel footer registers the app bundle with
@@ -250,17 +250,10 @@ separately. The guard logs through `logger`:
 /usr/bin/log show --last 1h --style compact --predicate 'process == "logger"' | grep -i "session guard"
 ```
 
-Then, as before:
-
-One item, deliberately not started: **logout while the Mac stays on** still leaves the override
-in place, because nothing reboots and the daemon only runs at boot.
-
-TODO.md §1.1 now carries the full analysis rather than a summary — what happens step by step,
-why the root requirement makes it awkward, four candidate designs (A–D) with their real costs,
-a recommendation, and the one measurement that has to come before any code. It was deferred on
-2026-08-09 with no decision taken between the options. **Read that section before touching
-this, and do not start without asking** — the cheap-looking option is the one that quietly
-makes security worse.
+**Verify the logout restore on hardware** after installing 1.3.1: switch Lid Closed Mode on,
+log out, wait two minutes at the login window, log back in, and look for
+`session guard: nobody is logged in` in the log above. `./scripts/state.sh` should then show
+sleep enabled and no boot marker; LidClosed clears its stale `state.json` silently on launch.
 
 ---
 
