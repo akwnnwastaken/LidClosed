@@ -16,9 +16,12 @@ does not end a session. The boot daemon closed the large half of this problem: e
 restart, shutdown, kernel panic, power loss, a flat battery — is now cleaned up on the way
 back up, before anyone logs in. What is left is the case where nothing reboots.
 
-**Status: analysed, deliberately not started. Deferred 2026-08-09, to be revisited.** No
-decision has been taken between the options below — the analysis is recorded here so it does
-not have to be redone.
+**Status: closed with option C on 2026-11-30 (v1.3.1).** The measurement came first: a
+root LaunchDaemon logging `stat -f%Su /dev/console` every 10 seconds read `root` for every
+sample at the login window and the user's name on either side. The session guard now restores
+sleep when the marker is present, the console belongs to `root`, and no LidClosed process is
+alive (the last check spares fast user switching). No new daemon or plist key was needed: the
+guard already runs every minute. The analysis below is kept for the reasoning.
 
 #### What happens, step by step
 

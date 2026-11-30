@@ -325,7 +325,9 @@ final class PowerManager {
                 executableURL: URL(fileURLWithPath: Self.pmsetPath),
                 arguments: ["disablesleep", "0"]
             )
-            if status == 0 {
+            // Measured: without root, pmset prints "must be run as root" and still exits 0,
+            // so only a re-read proves the restore happened (invariant 3).
+            if status == 0, sleepOverrideStatus == false {
                 removeStateFile()
                 NSLog("[LidClosed] Silent restore succeeded")
             } else {

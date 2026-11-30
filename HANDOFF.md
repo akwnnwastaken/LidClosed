@@ -1,8 +1,8 @@
 # HANDOFF
 
 Snapshot of where the work stands, so a fresh session can pick up without re-deriving
-context. **`v1.3.0` adds an Open at Login checkbox.** The previous release, `v1.2.1`, is
-`5b215c9`.
+context. **`v1.3.1` stops silent restore from dropping `state.json` at logout.** `v1.3.0`
+added an Open at Login checkbox.
 
 If the log has moved past that, only the round-by-round narrative below is behind — the design
 invariants in [AGENTS.md](AGENTS.md) and the open items in [TODO.md](TODO.md) are maintained
@@ -69,6 +69,14 @@ mismeasured idle test, and `8d6d78e` restores it after the lock-screen test sett
 question. **`453eca3`'s conclusion is the correct one.** WALKTHROUGH.md §8 has the full account.
 
 ## What changed most recently
+
+**Silent restore fix (v1.3.1).** Found during the TODO.md §1.1 logout test on 2026-11-30:
+unprivileged `pmset disablesleep 0` exits 0 while refusing, so `attemptSilentRestore()`
+deleted `state.json` and left sleep disabled with no owner. It now re-reads `pmset -g` and
+keeps the marker unless sleep is really back. A root LaunchDaemon probe then measured
+`/dev/console` as `root` at the login window, and TODO.md §1.1 is closed with option C: the
+session guard restores sleep when nobody is logged in and no LidClosed process is alive. The session guard (one-minute timer, battery limit after
+unplugging) was verified on hardware by the developer the same day.
 
 **Open at Login (v1.3.0).** A checkbox in the panel footer registers the app bundle with
 `SMAppService.mainApp`; Quit moved to a power button in the panel header. It is a plain login item, not the `SMAppService` privileged helper
@@ -242,17 +250,10 @@ separately. The guard logs through `logger`:
 /usr/bin/log show --last 1h --style compact --predicate 'process == "logger"' | grep -i "session guard"
 ```
 
-Then, as before:
-
-One item, deliberately not started: **logout while the Mac stays on** still leaves the override
-in place, because nothing reboots and the daemon only runs at boot.
-
-TODO.md §1.1 now carries the full analysis rather than a summary — what happens step by step,
-why the root requirement makes it awkward, four candidate designs (A–D) with their real costs,
-a recommendation, and the one measurement that has to come before any code. It was deferred on
-2026-08-09 with no decision taken between the options. **Read that section before touching
-this, and do not start without asking** — the cheap-looking option is the one that quietly
-makes security worse.
+**Logout restore verified on hardware (2026-11-30).** Lid Closed Mode on, then logout:
+`20:24:38 sleep override enabled` → `20:25:20 session guard: nobody is logged in. Restored
+system sleep.` After logging back in, `./scripts/state.sh` showed sleep enabled, no state file
+and no boot marker.
 
 ---
 

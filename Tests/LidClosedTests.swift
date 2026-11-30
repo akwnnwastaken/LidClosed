@@ -304,7 +304,7 @@ final class LidClosedTests: XCTestCase {
 
         XCTAssertTrue(pm.activate())
         pm.attemptSilentRestore()
-        XCTAssertEqual(runner.invocations.last, "/usr/bin/pmset disablesleep 0")
+        XCTAssertEqual(runner.invocations.suffix(2), ["/usr/bin/pmset disablesleep 0", "/usr/bin/pmset -g"])
     }
 
     // MARK: - Silent restore
@@ -316,7 +316,7 @@ final class LidClosedTests: XCTestCase {
         runner.status = 0
         pm.attemptSilentRestore()
         XCTAssertFalse(stateFileExists)
-        XCTAssertEqual(runner.invocations.last, "/usr/bin/pmset disablesleep 0")
+        XCTAssertEqual(runner.invocations.suffix(2), ["/usr/bin/pmset disablesleep 0", "/usr/bin/pmset -g"])
     }
 
     /// Without root the call fails; the marker must survive for next-launch recovery.
@@ -325,6 +325,17 @@ final class LidClosedTests: XCTestCase {
         XCTAssertTrue(pm.activate())
 
         runner.status = 1
+        pm.attemptSilentRestore()
+        XCTAssertTrue(stateFileExists)
+    }
+
+    /// pmset exits 0 even when it refuses to run without root; the re-read must decide.
+    func testSilentRestoreKeepsStateFileWhenPmsetSilentlyRefuses() {
+        let (pm, runner, _, _) = makeManager(privileged: .success)
+        XCTAssertTrue(pm.activate())
+
+        runner.status = 0
+        runner.output = Self.sleepDisabledOutput
         pm.attemptSilentRestore()
         XCTAssertTrue(stateFileExists)
     }
