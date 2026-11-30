@@ -1,6 +1,6 @@
 # TODO
 
-Open items. Last reviewed 2026-10-14.
+Open items. Last reviewed 2026-11-30: nothing functional is open; §1.1 was closed in 1.3.1.
 
 What has been fixed and why is in [WALKTHROUGH.md](WALKTHROUGH.md). Working conventions and
 the design invariants are in [AGENTS.md](AGENTS.md).
