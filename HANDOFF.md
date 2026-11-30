@@ -37,6 +37,8 @@ Narrative of every change: [WALKTHROUGH.md](WALKTHROUGH.md) — the most recent 
 Everything still open, all of it by choice: [TODO.md](TODO.md).
 
 ```
+d97e52d  Release LidClosed 1.3.1: logout restore and silent-restore fix (#6)
+927c267  Move Quit to a header power button (#5)
 0a4c5e2  Add Open at Login and release LidClosed 1.3.0 (#4)
 9540ac8  Prepare protected macOS signing and release drafts (#3)
 5b215c9  Release LidClosed 1.2.1 (#2)
@@ -239,12 +241,9 @@ place. AGENTS.md has the escape hatch if something is genuinely stuck.
 
 ## Next up
 
-**Verify the session guard on hardware.** Quit the installed app, run
-`./scripts/install.sh` from a real terminal, and check that `./scripts/state.sh` reports
-`session guard: loaded`. Start a one-minute Lid Closed session and verify that system sleep
-returns by the next guard run without a prompt. Repeat with a battery limit above the
-current charge (start plugged in, then unplug). Check a real macOS thermal transition
-separately. The guard logs through `logger`:
+Nothing functional is open. The one hardware check never done is a real macOS **thermal**
+transition ending a Lid Closed session; the one-minute timer and the unplugged battery limit
+were verified by the developer on 2026-11-30. The guard logs through `logger`:
 
 ```bash
 /usr/bin/log show --last 1h --style compact --predicate 'process == "logger"' | grep -i "session guard"
