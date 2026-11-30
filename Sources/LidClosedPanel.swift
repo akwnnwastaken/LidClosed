@@ -55,9 +55,6 @@ struct LidClosedPanel: View {
                 }
                 Spacer()
                 LaunchAtLoginToggle()
-                Button("Quit LidClosed", action: quit)
-                    .buttonStyle(.borderless)
-                    .keyboardShortcut("q")
             }
             .controlSize(.small)
         }
@@ -79,6 +76,18 @@ struct LidClosedPanel: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 8)
+            Button(action: quit) {
+                Image(systemName: "power")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 24, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .keyboardShortcut("q")
+            .help("Quit LidClosed")
+            .accessibilityLabel("Quit LidClosed")
         }
         .padding(.bottom, 2)
     }
