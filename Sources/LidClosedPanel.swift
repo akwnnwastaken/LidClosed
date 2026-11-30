@@ -1,3 +1,4 @@
+import ServiceManagement
 import SwiftUI
 
 enum PanelMode: Hashable {
@@ -53,6 +54,7 @@ struct LidClosedPanel: View {
                         .accessibilityLabel("Version \(version)")
                 }
                 Spacer()
+                LaunchAtLoginToggle()
                 Button("Quit LidClosed", action: quit)
                     .buttonStyle(.borderless)
                     .keyboardShortcut("q")
@@ -358,5 +360,28 @@ private struct LimitsFields: View {
         limits.heat = draft.heat
         limits.battery = battery
         save(limits)
+    }
+}
+
+/// Registers the app bundle itself as a login item. Not a helper: invariant 12's root-owned
+/// helper is unrelated, and this needs no privileges.
+struct LaunchAtLoginToggle: View {
+    @State private var enabled = SMAppService.mainApp.status == .enabled
+
+    var body: some View {
+        Toggle("Open at Login", isOn: Binding(get: { enabled }, set: set))
+            .toggleStyle(.checkbox)
+            .onAppear { enabled = SMAppService.mainApp.status == .enabled }
+    }
+
+    private func set(_ on: Bool) {
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+        } catch {
+            NSLog("[LidClosed] Login item change failed: \(error.localizedDescription)")
+        }
+        // The user may need to allow it in System Settings before it counts as enabled.
+        if SMAppService.mainApp.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
+        enabled = SMAppService.mainApp.status == .enabled
     }
 }
